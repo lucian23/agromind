@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMind - Asistent Digital pentru Agricultura Mică</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <nav class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">🌾</div>
+                <div class="brand-text">
+                    <h1>AgroMind</h1>
+                    <span>v1.0.0</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <span class="nav-icon">◈</span>
+                    <span>Panou Principal</span>
+                </a>
+                <a href="#" class="nav-link" data-page="crops">
+                    <span class="nav-icon">🌱</span>
+                    <span>Culturi</span>
+                </a>
+                <a href="#" class="nav-link" data-page="diseases">
+                    <span class="nav-icon">🦠</span>
+                    <span>Boli</span>
+                </a>
+                <a href="#" class="nav-link" data-page="fertilizer">
+                    <span class="nav-icon">⚗️</span>
+                    <span>Îngrășăminte</span>
+                </a>
+                <a href="#" class="nav-link" data-page="journal">
+                    <span class="nav-icon">📝</span>
+                    <span>Jurnal</span>
+                </a>
+                <a href="#" class="nav-link" data-page="charts">
+                    <span class="nav-icon">📊</span>
+                    <span>Grafice</span>
+                </a>
+            </div>
+        </nav>
+        <main class="content">
+            <div id="dashboard-page" class="page active">
+                <h2>AgroMind</h2>
+                <p class="subtitle">Asistent digital pentru agricultura mică și de subzistență.</p>
+                <div class="cards">
+                    <div class="card" id="dash-crops-count">
+                        <div class="card-value">0</div>
+                        <div class="card-label">Culturi înregistrate</div>
+                    </div>
+                    <div class="card" id="dash-entries-count">
+                        <div class="card-value">0</div>
+                        <div class="card-label">Intrări jurnal</div>
+                    </div>
+                    <div class="card" id="dash-diseases-count">
+                        <div class="card-value">0</div>
+                        <div class="card-label">Boli documentate</div>
+                    </div>
+                </div>
+                <div class="section">
+                    <h3>🌾 Recomandări sezoniere (Luna curentă)</h3>
+                    <div id="seasonal-recommendations"></div>
+                </div>
+            </div>
+
+            <div id="crops-page" class="page">
+                <h2>🌱 Gestionare Culturi</h2>
+                <div class="toolbar">
+                    <input type="text" id="crop-search" placeholder="Caută culturi...">
+                    <select id="crop-filter">
+                        <option value="">Toate categoriile</option>
+                        <option value="Legume">Legume</option>
+                        <option value="Cereale">Cereale</option>
+                        <option value="Fructe">Fructe</option>
+                        <option value="Plante aromatice">Plante aromatice</option>
+                    </select>
+                </div>
+                <div id="crops-list" class="list"></div>
+                <h3>Adaugă cultură personalizată</h3>
+                <form id="crop-form" class="form">
+                    <input type="text" id="crop-name" placeholder="Nume cultură" required>
+                    <select id="crop-category" required>
+                        <option value="">Categorie</option>
+                        <option value="Legume">Legume</option>
+                        <option value="Cereale">Cereale</option>
+                        <option value="Fructe">Fructe</option>
+                        <option value="Plante aromatice">Plante aromatice</option>
+                    </select>
+                    <input type="text" id="crop-season" placeholder="Sezon optim (ex: primavara)">
+                    <input type="text" id="crop-soil" placeholder="Tip sol preferat">
+                    <input type="text" id="crop-water" placeholder="Necesități apă">
+                    <button type="submit">Adaugă</button>
+                </form>
+            </div>
+
+            <div id="diseases-page" class="page">
+                <h2>🦠 Detectare Boli și Dăunători</h2>
+                <div class="toolbar">
+                    <input type="text" id="disease-search" placeholder="Caută simptome sau nume...">
+                </div>
+                <div id="diseases-list" class="list"></div>
+                <h3>Diagnostic rapid</h3>
+                <p>Selectează simptomele observate:</p>
+                <div id="symptoms-check" class="checkbox-grid"></div>
+                <button id="diagnose-btn" class="btn-primary">🔍 Diagnostic</button>
+                <div id="diagnosis-result"></div>
+            </div>
+
+            <div id="fertilizer-page" class="page">
+                <h2>⚗️ Calculator Îngrășăminte</h2>
+                <div class="form">
+                    <label>Tip cultură:</label>
+                    <select id="fert-crop-type">
+                        <option value="legume">Legume</option>
+                        <option value="cereale">Cereale</option>
+                        <option value="fructe">Fructe</option>
+                    </select>
+                    <label>Suprafață (m²):</label>
+                    <input type="number" id="fert-area" value="100" min="1">
+                    <label>Tip îngrășământ:</label>
+                    <select id="fert-type">
+                        <option value="NPK 20-20-20">NPK 20-20-20</option>
+                        <option value="NPK 15-15-15">NPK 15-15-15</option>
+                        <option value="Azotat de amoniu">Azotat de amoniu</option>
+                        <option value="Superfosfat">Superfosfat</option>
+                        <option value="Sulfat de potasiu">Sulfat de potasiu</option>
+                    </select>
+                    <button id="calc-fert-btn">Calculează</button>
+                </div>
+                <div id="fert-result" class="result-box"></div>
+            </div>
+
+            <div id="journal-page" class="page">
+                <h2>📝 Jurnal Recolte</h2>
+                <form id="journal-form" class="form">
+                    <input type="text" id="j-crop" placeholder="Cultură" required>
+                    <input type="date" id="j-date" required>
+                    <input type="number" id="j-qty" placeholder="Cantitate (kg)" required min="0" step="0.1">
+                    <input type="text" id="j-notes" placeholder="Observații">
+                    <button type="submit">Adaugă intrare</button>
+                </form>
+                <div id="journal-list" class="list"></div>
+            </div>
+
+            <div id="charts-page" class="page">
+                <h2>📊 Grafice Recolte</h2>
+                <div class="toolbar">
+                    <select id="chart-year">
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                    </select>
+                    <select id="chart-crop">
+                        <option value="">Toate culturile</option>
+                    </select>
+                </div>
+                <div id="chart-container">
+                    <canvas id="harvest-chart" width="800" height="400"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
